@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lhayni Amine — Digital Marketer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:   #FAF7F2;
+  --white:   #FFFFFF;
+  --ink:     #1A1410;
+  --ink2:    #3D3530;
+  --muted:   #8A7E76;
+  --gold:    #E8922A;
+  --gold2:   #F5B85A;
+  --border:  #E8E0D5;
+  --tag-bg:  #FFF3E0;
+  --tag-txt: #C4700A;
+  --surface: #F3EDE4;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 4rem;
+  background: rgba(250,247,242,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+.nav-logo em { color: var(--gold); font-style: normal; }
+.nav-links { display: flex; gap: 2.2rem; align-items: center; }
+.nav-links a {
+  color: var(--muted); text-decoration: none;
+  font-size: .82rem; font-weight: 500;
+  letter-spacing: .04em; text-transform: uppercase;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-hire {
+  background: var(--ink) !important;
+  color: var(--cream) !important;
+  padding: .5rem 1.3rem;
+  border-radius: 100px;
+  letter-spacing: .04em;
+  transition: background .2s !important;
+}
+.nav-hire:hover { background: var(--gold) !important; color: #fff !important; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 8rem 4rem 5rem;
+  gap: 4rem;
+  position: relative;
+}
+.hero-left { position: relative; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem; color: var(--gold);
+  letter-spacing: .1em; text-transform: uppercase;
+  border: 1px solid var(--gold2);
+  background: var(--tag-bg);
+  padding: .35rem .8rem; border-radius: 100px;
+  margin-bottom: 1.8rem;
+}
+.hero-eyebrow::before {
+  content: ''; width: 7px; height: 7px;
+  border-radius: 50%; background: var(--gold);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .3; }
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -.03em;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+h1 .alt {
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-desc {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  max-width: 440px;
+  margin-bottom: 2.5rem;
+}
+.hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+.btn-dark {
+  background: var(--ink);
+  color: var(--cream);
+  padding: .9rem 2rem;
+  border-radius: 100px;
+  font-weight: 600; font-size: .9rem;
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+.btn-dark:hover { background: var(--gold); transform: translateY(-2px); }
+.btn-ghost {
+  border: 1.5px solid var(--border);
+  color: var(--ink2);
+  padding: .9rem 2rem;
+  border-radius: 100px;
+  font-weight: 600; font-size: .9rem;
+  text-decoration: none;
+  transition: border-color .2s;
+}
+.btn-ghost:hover { border-color: var(--gold); }
+
+/* hero right — big stat card */
+.hero-right {
+  display: flex; flex-direction: column; gap: 1.2rem;
+}
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.8rem 2rem;
+  display: flex; align-items: center; gap: 1.4rem;
+}
+.stat-card.accent-card {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.stat-icon {
+  font-size: 2rem;
+  width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--tag-bg);
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.accent-card .stat-icon { background: rgba(255,255,255,.08); }
+.stat-body {}
+.stat-big {
+  font-family: 'Fraunces', serif;
+  font-size: 2.2rem; font-weight: 900;
+  line-height: 1; color: var(--ink);
+  letter-spacing: -.03em;
+}
+.accent-card .stat-big { color: var(--gold2); }
+.stat-small { font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+.accent-card .stat-small { color: rgba(255,255,255,.5); }
+
+.stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+/* ── SECTIONS ── */
+.section-wrap { max-width: 1100px; margin: 0 auto; padding: 6rem 4rem; }
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .7rem; color: var(--gold);
+  letter-spacing: .12em; text-transform: uppercase;
+  margin-bottom: .8rem;
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+  margin-bottom: 3rem;
+  color: var(--ink);
+}
+h2 em { font-weight: 300; font-style: italic; color: var(--gold); }
+
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.about-text p { color: var(--ink2); line-height: 1.85; margin-bottom: 1.1rem; font-size: .97rem; }
+.about-text strong { color: var(--ink); }
+.lang-strip { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.lang-chip {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .45rem 1rem;
+  font-size: .82rem; font-weight: 500;
+  color: var(--ink2);
+  background: var(--white);
+}
+.lang-chip span { color: var(--muted); font-size: .75rem; margin-left: .4rem; }
+
+/* skills bubbles */
+.skills-cloud { display: flex; flex-wrap: wrap; gap: .6rem; }
+.skill-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .65rem 1.1rem;
+  font-size: .85rem; font-weight: 500; color: var(--ink2);
+  transition: border-color .2s, background .2s;
+}
+.skill-chip:hover { border-color: var(--gold); background: var(--white); }
+.skill-chip.featured {
+  background: var(--tag-bg);
+  border-color: var(--gold2);
+  color: var(--tag-txt);
+  font-weight: 600;
+}
+
+/* ── EXPERIENCE ── */
+.exp-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+.exp-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem 2.2rem;
+  position: relative;
+  transition: border-color .25s, box-shadow .25s;
+  overflow: hidden;
+}
+.exp-card::after {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--border);
+  border-radius: 4px 0 0 4px;
+  transition: background .25s;
+}
+.exp-card:hover { border-color: var(--gold2); box-shadow: 0 4px 24px rgba(232,146,42,.08); }
+.exp-card:hover::after { background: var(--gold); }
+.exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .8rem; gap: 1rem; }
+.exp-role { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.1rem; color: var(--ink); }
+.exp-period {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem; color: var(--gold);
+  background: var(--tag-bg);
+  border: 1px solid var(--gold2);
+  padding: .25rem .7rem; border-radius: 100px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.exp-company { color: var(--muted); font-size: .85rem; margin-bottom: 1rem; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: .45rem; }
+.exp-bullets li {
+  color: var(--ink2); font-size: .9rem; line-height: 1.65;
+  padding-left: 1.3rem; position: relative;
+}
+.exp-bullets li::before {
+  content: '→';
+  position: absolute; left: 0;
+  color: var(--gold); font-size: .8rem;
+}
+.exp-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; }
+
+/* ── TAG ── */
+.tag {
+  display: inline-block;
+  background: var(--tag-bg);
+  color: var(--tag-txt);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .67rem;
+  padding: .2rem .6rem;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+/* ── SERVICES / WHAT I DO ── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+.service-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: border-color .2s, transform .2s;
+}
+.service-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+.service-num {
+  font-family: 'Fraunces', serif;
+  font-size: 2.5rem; font-weight: 900;
+  color: var(--border);
+  letter-spacing: -.04em;
+  line-height: 1;
+  margin-bottom: .8rem;
+}
+.service-title { font-weight: 700; font-size: 1rem; margin-bottom: .5rem; color: var(--ink); }
+.service-desc { color: var(--muted); font-size: .85rem; line-height: 1.7; }
+
+/* ── DIVIDER ── */
+hr { border: none; border-top: 1px solid var(--border); max-width: 1100px; margin: 0 auto; }
+
+/* ── CONTACT ── */
+#contact-wrap {
+  background: var(--ink);
+  padding: 6rem 4rem;
+  text-align: center;
+}
+#contact-wrap h2 { color: var(--cream); margin-bottom: 1rem; }
+#contact-wrap h2 em { color: var(--gold2); }
+#contact-wrap p { color: rgba(250,247,242,.55); max-width: 460px; margin: 0 auto 2.5rem; line-height: 1.7; }
+.cta-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.cta-link {
+  display: flex; align-items: center; gap: .6rem;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  color: var(--cream);
+  text-decoration: none;
+  padding: .85rem 1.6rem;
+  border-radius: 100px;
+  font-size: .88rem; font-weight: 500;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.cta-link:hover { background: var(--gold); border-color: var(--gold); transform: translateY(-2px); }
+.cta-link svg { width: 17px; height: 17px; flex-shrink: 0; }
+.cta-primary {
+  background: var(--gold) !important;
+  border-color: var(--gold) !important;
+  color: #fff !important;
+}
+.cta-primary:hover { background: var(--gold2) !important; border-color: var(--gold2) !important; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  border-top: 1px solid rgba(255,255,255,.07);
+  text-align: center;
+  padding: 1.5rem 3rem;
+  color: rgba(250,247,242,.3);
+  font-size: .78rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 2.5rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .section-wrap { padding: 4rem 1.5rem; }
+  #contact-wrap { padding: 4rem 1.5rem; }
+  .stat-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Lhayni <em>Amine</em></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Expertise</a>
+    <a href="#experience">Experience</a>
+    <a href="https://www.upwork.com/freelancers/~01b52bd0c4d2418608?mp_source=share" target="_blank" class="nav-hire">Hire me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Available for new projects</div>
+    <h1>Email that<br/><span class="alt">converts.</span><br/>Results<br/>that last.</h1>
+    <p class="hero-desc">
+      Digital marketer with 2+ years specialising in email campaigns, ISP management, and deliverability engineering. Data-driven, ROI-obsessed, always optimising.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:amine02.lhayni@gmail.com" class="btn-dark">Work with me →</a>
+      <a href="tel:+212614803658" class="btn-ghost">+212 614-803658</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card accent-card">
+      <div class="stat-icon">📬</div>
+      <div class="stat-body">
+        <div class="stat-big">2+ yrs</div>
+        <div class="stat-small">Email marketing & deliverability experience</div>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-icon">📈</div>
+        <div class="stat-body">
+          <div class="stat-big" style="color:var(--gold)">ROI↑</div>
+          <div class="stat-small" style="color:var(--muted)">Data-driven campaigns</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🛡️</div>
+        <div class="stat-body">
+          <div class="stat-big" style="color:var(--gold)">SPF/DKIM</div>
+          <div class="stat-small" style="color:var(--muted)">Full deliverability stack</div>
+        </div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🌐</div>
+      <div class="stat-body">
+        <div class="stat-big">+10 ISPs</div>
+        <div class="stat-small">Managed: Online.de · Arcor.de · Hotmail · Virgin Media · Ziggo.nl · Elisa.fi · Telia.com · Nordnet.fr ...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr/>
+
+<!-- ABOUT -->
+<div class="section-wrap" id="about">
+  <div class="section-eyebrow">About</div>
+  <h2>The person<br/>behind the <em>campaigns</em></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm <strong>Lhayni Amine</strong>, a digital marketer based in Fès & Casablanca, Morocco. My background spans email marketing, ISP management, campaign analytics, and full deliverability optimisation — from the creative to the deeply technical.</p>
+      <p>After my internship at <strong>E-Impact SARL</strong>, I founded my own email marketing operation, managing campaigns, ISP reputation, warmup sequences, and ROI-oriented strategies for multiple clients.</p>
+      <p>I also carry a software development foundation from ISTA Fès, which means I can handle backend automations and technical integrations that most marketers can't touch.</p>
+      <div class="lang-strip">
+        <div class="lang-chip">العربية<span>Native</span></div>
+        <div class="lang-chip">Anglais<span>Good level</span></div>
+        <div class="lang-chip">Deutsch<span>B1</span></div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:.8rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem;font-family:'JetBrains Mono',monospace;">Core skills</p>
+      <div class="skills-cloud">
+        <span class="skill-chip featured">Email Deliverability</span>
+        <span class="skill-chip featured">ISP Management</span>
+        <span class="skill-chip featured">Campaign Strategy</span>
+        <span class="skill-chip">SPF · DKIM · DMARC</span>
+        <span class="skill-chip">Warmup Sequences</span>
+        <span class="skill-chip">Performance Analysis</span>
+        <span class="skill-chip">KPI Reporting</span>
+        <span class="skill-chip">ROI Optimisation</span>
+        <span class="skill-chip">Blacklist Monitoring</span>
+        <span class="skill-chip">HTML/CSS</span>
+        <span class="skill-chip">Frontend Dev</span>
+        <span class="skill-chip">Database Design</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr/>
+
+<!-- WHAT I DO -->
+<div class="section-wrap" id="services">
+  <div class="section-eyebrow">Expertise</div>
+  <h2>What I bring<br/>to <em>every project</em></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-title">Email Campaign Management</div>
+      <div class="service-desc">End-to-end campaign execution — segmentation, copywriting, scheduling, A/B testing, and performance reporting with a focus on open rates and conversions.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-title">Deliverability Engineering</div>
+      <div class="service-desc">Technical setup and ongoing management of SPF, DKIM, DMARC, warmup sequences, and blacklist monitoring across major ISPs to protect sender reputation.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-title">ISP & Reputation Management</div>
+      <div class="service-desc">Hands-on experience managing Online.de, Arcor.de, Hotmail, and Virgin Media — keeping inbox placement high and complaint rates low.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-title">Analytics & Reporting</div>
+      <div class="service-desc">Deep-dive performance analysis translating raw email metrics into actionable insights — identifying what's working, what isn't, and what to do next.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-title">Marketing Automation</div>
+      <div class="service-desc">Building scalable, automated sending flows that nurture leads, retain customers, and generate revenue with minimal manual overhead.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-title">Technical Integration</div>
+      <div class="service-desc">With a dev background, I can handle API integrations, backend automations, and custom tooling that bridges the gap between marketing and engineering.</div>
+    </div>
+  </div>
+</div>
+
+<hr/>
+
+<!-- EXPERIENCE -->
+<div class="section-wrap" id="experience">
+  <div class="section-eyebrow">Career</div>
+  <h2>Where I've made<br/><em>an impact</em></h2>
+  <div class="exp-grid">
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Founder & Head of Email Marketing</div>
+          <div class="exp-company">Own Online Business · Remote</div>
+        </div>
+        <span class="exp-period">Oct 2024 – Present</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Created and scaled an online email marketing operation from scratch, managing client campaigns end-to-end.</li>
+        <li>Built and maintained high-performance sending infrastructure with advanced deliverability controls.</li>
+        <li>Achieved advanced deliverability optimisation via SPF, DKIM, DMARC, and warmup protocols.</li>
+        <li>Managed ISP relationships (Online.de, Arcor.de, Hotmail) and monitored sender reputation continuously.</li>
+        <li>Designed ROI-focused strategies for multiple clients, improving open rates and conversion metrics.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="tag">Deliverability</span><span class="tag">SPF/DKIM/DMARC</span>
+        <span class="tag">ISP Mgmt</span><span class="tag">ROI Strategy</span><span class="tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Email Marketer</div>
+          <div class="exp-company">E-Impact SARL · Fès, Maroc</div>
+        </div>
+        <span class="exp-period">Feb – Sep 2024</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Managed and sent targeted, automated email campaigns to active lists.</li>
+        <li>Conducted in-depth performance analysis and continuous KPI optimisation.</li>
+        <li>Handled ISP management across Online.de, Arcor.de, and Hotmail to improve deliverability.</li>
+        <li>Used professional emailing platforms and internal tools to streamline campaign workflows.</li>
+        <li>Contributed directly to digital marketing strategy and measurable ROI growth.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="tag">Email Campaigns</span><span class="tag">KPI Analysis</span>
+        <span class="tag">ISP Management</span><span class="tag">Digital Strategy</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Software Development Intern</div>
+          <div class="exp-company">Compétence Center · Fès, Maroc</div>
+        </div>
+        <span class="exp-period">2022</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Web development covering both frontend and backend layers.</li>
+        <li>Built applications and designed database schemas.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="tag">Frontend</span><span class="tag">Backend</span><span class="tag">Databases</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Developer Intern</div>
+          <div class="exp-company">Atlanta Sanad Assurance · Fès, Maroc</div>
+        </div>
+        <span class="exp-period">2021</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Developed a company website as part of a practical internship placement.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="tag">Web Development</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr/>
+
+<!-- EDUCATION strip -->
+<div class="section-wrap" style="padding-top:4rem;padding-bottom:4rem;">
+  <div class="section-eyebrow">Formation</div>
+  <h2>Education</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;">
+    <div class="exp-card" style="padding:1.5rem 1.8rem;">
+      <div style="font-family:'Fraunces',serif;font-weight:700;font-size:1rem;margin-bottom:.3rem;">Technicien Spécialisé en Développement Informatique</div>
+      <div style="color:var(--gold);font-size:.83rem;margin-bottom:.6rem;">ISTA Fès · 2019 – 2021</div>
+      <div style="color:var(--muted);font-size:.85rem;">Computer science & software development — the technical foundation behind every integration I build.</div>
+    </div>
+    <div class="exp-card" style="padding:1.5rem 1.8rem;">
+      <div style="font-family:'Fraunces',serif;font-weight:700;font-size:1rem;margin-bottom:.3rem;">Baccalauréat Sciences Physiques</div>
+      <div style="color:var(--gold);font-size:.83rem;margin-bottom:.6rem;">Fès · 2019</div>
+      <div style="color:var(--muted);font-size:.85rem;">Scientific background — analytical thinking that shows up in every campaign I run.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact-wrap">
+  <div style="max-width:700px;margin:0 auto;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8rem;">Ready to grow?</div>
+    <h2>Let's build something<br/><em>worth opening.</em></h2>
+    <p>Whether you need a campaign overhaul, better inbox placement, or a full email strategy — I'm based in Fès & Casablanca and open to remote work.</p>
+    <div class="cta-links">
+      <a href="mailto:amine02.lhayni@gmail.com" class="cta-link cta-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        amine02.lhayni@gmail.com
+      </a>
+      <a href="tel:+212614803658" class="cta-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +212 614-803658
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Built from CV · Lhayni Amine · Fès & Casablanca, Maroc · 2026
+</footer>
+
+</body>
+</html>
